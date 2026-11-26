@@ -1,22 +1,144 @@
-# AeroOpt — MathWorks Challenge Project 237
+# AeroOpt – MathWorks Challenge Project 237
 
-AI-assisted development draft for energy-optimal multirotor trajectory planning. Review, adapt and execute in MATLAB before public submission.
+## Energy-Optimal Trajectory Planning for Multirotor Drones
 
-## Run
-Open MATLAB R2022a or R2022b, navigate to this folder, and run `main`. Base MATLAB only; no hardware, downloads or optional toolboxes required. The main script loads six synthetic missions, performs a constrained discrete search, verifies the selected solutions and generates `results/metrics.csv` and three PNG figures. MATLAB execution has not yet been verified by the developer of this draft. Python 3 + NumPy is optional for the independent numerical check (`python tests/reference.py`).
+**Participant:** BenBella Tawfik  
+**University:** Suez Canal University, Egypt  
+**Project Number:** 237  
+**Software:** MATLAB R2022b  
+**License:** MIT
 
-## Method
-A horizontal 300 m rest-to-rest mission uses a quintic reference plus a shape perturbation. The search examines duration 30–120 s in 0.5 s increments and shape -8 to 8 in increments of 2. The objective is modeled electrical energy. Sampled constraints cover speed, acceleration, thrust, monotonic progress, airspeed and battery reserve. Fixed 75 s and fastest feasible trajectories are comparators. The optimum is only over the finite sampled candidate set, not all possible trajectories. All input parameters are illustrative, not measured. See docs/TECHNICAL_REPORT.md and docs/reference_results.csv.
+## 1. Project Overview
 
-## Review checklist
-- Execute main in MATLAB and compare its outputs to the Python reference values.
-- Check parameter sensitivity, grid resolution and integration convergence. Change scenarios and explain the results.
-- Calibrate the power model using a specific drone's measured data or published specifications. Assess model error and document it.
-- Review full official project statement and add any missing deliverables. Do not claim hardware validation or general global optimality.
-- Disclose ChatGPT assistance, document your own changes and retain verification logs.
+AeroOpt is a MATLAB-based engineering framework for minimizing the modeled electrical energy consumption of multirotor drones under different wind and payload conditions.
 
-## Layout
-`main.m`: entry point; `src/`: numerical model; `data/sample/`: synthetic missions; `tests/`: independent Python check; `docs/`: results and technical report. Generated plots and metrics appear in `results/`.
+The framework integrates mathematical trajectory generation, aerodynamic modeling, propulsion power estimation, battery energy estimation, and constrained numerical optimization.
 
-## AI disclosure
-ChatGPT generated this initial implementation, equations, documentation and independent check. The participant must review, refine, validate and take responsibility for the eventual submission, as required by MathWorks' Generative AI Guidelines. No claim of acceptance or reward is made.
+## 2. Project Objectives
+
+- Minimize modeled electrical energy consumption.
+- Determine an energy-efficient flight duration.
+- Evaluate the effects of wind and payload variations.
+- Maintain operational flight constraints.
+- Compare optimized and conventional flight trajectories.
+- Provide reproducible numerical results.
+
+## 3. How to Run
+
+1. Download or clone this repository.
+2. Open MATLAB R2022b.
+3. Set the MATLAB Current Folder to the repository directory.
+4. Execute the following command:
+
+```matlab
+main
+```
+
+The main script automatically loads six mission scenarios, performs constrained optimization, verifies the selected solutions, and generates numerical results and figures.
+
+No additional MATLAB toolboxes or physical hardware are required for the current implementation.
+
+## 4. Mathematical Methodology
+
+The system uses a quintic rest-to-rest reference trajectory for a horizontal 300-meter mission.
+
+The optimization evaluates flight durations from 30 to 120 seconds in increments of 0.5 seconds and trajectory shape parameters from -8 to 8 in increments of 2.
+
+The objective is to minimize the integral of estimated electrical power over the mission duration.
+
+The modeled constraints include:
+
+- Maximum flight speed.
+- Maximum acceleration.
+- Maximum thrust.
+- Airspeed limitations.
+- Monotonic mission progress.
+- Battery energy reserve.
+- Initial and final position requirements.
+
+## 5. Verified MATLAB R2022b Results
+
+The program was successfully executed in MATLAB R2022b on November 26, 2026.
+
+All six operating scenarios completed successfully, and the implemented feasibility and endpoint assertions passed.
+
+| Scenario | Baseline (Wh) | Fastest Feasible (Wh) | Optimized (Wh) | Energy Saving (%) | Duration (s) |
+|---|---:|---:|---:|---:|---:|
+| Calm | 3.9102 | 2.3899 | 2.3528 | 39.829 | 35 |
+| Headwind | 4.0012 | 3.4214 | 3.1600 | 21.025 | 42.5 |
+| Tailwind | 4.0574 | 1.8556 | 1.8556 | 54.267 | 31.5 |
+| Crosswind | 3.7754 | 2.4605 | 2.4092 | 36.189 | 36 |
+| Heavy payload | 5.0650 | 2.7654 | 2.7634 | 45.442 | 32.5 |
+| Light payload | 2.9160 | 2.0765 | 1.9631 | 32.679 | 39 |
+
+Energy savings are calculated relative to the fixed 75-second baseline trajectory.
+
+## 6. Simulation Figures
+
+### Figure 1 – Optimized Reference Path
+
+![Optimized Reference Path](results/Figure_1.png)
+
+### Figure 2 – Speed, Power, Energy and Battery SOC
+
+![Mission Performance](results/Figure_2.png)
+
+### Figure 3 – Energy Consumption Comparison
+
+![Energy Comparison](results/Figure_3.png)
+
+## 7. Repository Structure
+
+- main.m: Single MATLAB entry point.
+- src/: Mathematical and aerodynamic modeling functions.
+- data/: Mission input parameters.
+- docs/: Technical documentation and reference results.
+- tests/: Independent numerical verification code.
+- results/: MATLAB simulation results and figures.
+- LICENSE: MIT open-source license.
+
+## 8. Verification
+
+The MATLAB implementation was successfully executed in R2022b.
+
+The numerical results are consistent with the independent Python reference calculations to the displayed precision.
+
+The implemented feasibility and endpoint assertions passed for all six operating scenarios.
+
+Python 3 and NumPy are optional for running the independent reference calculations.
+
+## 9. Results and Discussion
+
+The optimized trajectories demonstrate modeled energy savings ranging from 21.025% to 54.267% relative to the fixed-duration baseline.
+
+Compared with the fastest feasible baseline, the energy optimization produces smaller improvements in five scenarios and equal energy consumption in the tailwind scenario.
+
+All six selected trajectory shape parameters are zero. Therefore, the demonstrated improvement is primarily associated with flight-duration optimization.
+
+## 10. Limitations and Future Work
+
+The current implementation is a simulation-based solution using illustrative drone parameters.
+
+The optimization identifies the minimum-energy candidate within the sampled trajectory family. It does not establish global optimality over arbitrary three-dimensional trajectories.
+
+Physical drone measurements, aerodynamic model calibration, integration convergence studies, and experimental validation remain future work.
+
+## 11. Generative AI Disclosure
+
+ChatGPT was used to assist with mathematical formulation, initial source-code generation, numerical reference calculations, and technical documentation.
+
+The participant executed the MATLAB implementation locally in R2022b and obtained the simulation results presented in this repository.
+
+## 12. Conclusion
+
+AeroOpt provides a reproducible MATLAB framework for investigating energy-efficient multirotor missions under different environmental and payload conditions.
+
+The simulation results demonstrate the potential benefits of optimizing flight duration using a modeled electrical energy objective and operational constraints.
+
+## 13. License
+
+This project is distributed under the MIT License.
+
+## 14. Acknowledgment
+
+This project was developed in response to MathWorks Challenge Project 237: Energy-Optimal Trajectory Planning for Multirotor Drones.
