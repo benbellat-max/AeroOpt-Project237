@@ -1,0 +1,7 @@
+scenario,mass,windX,windY
+Calm,2,0,0
+Headwind,2,-4,0
+Tailwind,2,4,0
+Crosswind,2,0,4
+Heavy,2.5,0,0
+Light,1.5,0,0
